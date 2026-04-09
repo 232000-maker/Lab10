@@ -1,0 +1,17 @@
+{% extends 'base.html' %} {% block title %}404 - Not Found{% endblock %} {%
+block content %}
+<div class="win-window mx-auto text-center" style="max-width: 400px">
+  <div
+    class="win-title-bar"
+    style="background: linear-gradient(90deg, #800000, #ff0000)"
+  >
+    <span>Error 404</span>
+    <span>[X]</span>
+  </div>
+  <div class="p-4">
+    <h4>File Not Found</h4>
+    <p>The system cannot find the file or route specified.</p>
+    <a href="/" class="btn">Return Home</a>
+  </div>
+</div>
+{% endblock %}

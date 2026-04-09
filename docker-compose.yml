@@ -1,0 +1,19 @@
+services:
+  dev:
+    build: .
+    volumes:
+      - .:/workspace
+      - upload_data:/workspace/uploads
+    ports: 
+      - "5000:5000"
+    env_file:
+      - .env
+    environment:
+      - FLASK_APP=app.py
+      - FLASK_DEBUG=1
+    command: python app.py
+    tty: true
+    stdin_open: true
+
+volumes:
+  upload_data:

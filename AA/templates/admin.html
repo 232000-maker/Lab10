@@ -1,0 +1,39 @@
+{% extends 'base.html' %} {% block content %}
+<div class="win-window">
+  <div class="win-title-bar"><span>Admin Panel - User Management</span></div>
+  <div class="p-2">
+    <table class="table table-sm mt-2">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Admin Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for user in users %}
+        <tr>
+          <td>{{ user.id }}</td>
+          <td>{{ user.username }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.is_admin }}</td>
+          <td>
+            {% if user.id != current_user.id %}
+            <a href="/admin/delete_user/{{ user.id }}" class="btn btn-sm"
+              >Delete</a
+            >
+            {% else %}
+            <span style="color: var(--win-grey); font-weight: bold"
+              >Current User</span
+            >
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

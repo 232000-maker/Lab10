@@ -1,0 +1,18 @@
+{% extends 'base.html' %} {% block content %}
+<div class="win-window mx-auto" style="max-width: 500px">
+  <div class="win-title-bar"><span>Secure File Upload</span></div>
+  <form
+    method="POST"
+    action="/upload"
+    enctype="multipart/form-data"
+    class="p-3"
+  >
+    {{ form.hidden_tag() }}
+    <div class="mb-3">
+      {{ form.file.label(class="form-label fw-bold") }} {{
+      form.file(class="form-control") }}
+    </div>
+    {{ form.submit(class="btn w-100") }}
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,78 @@
+/* Windows 95 Theme Overrides */
+:root {
+    --win-teal: #008080;
+    --win-silver: #c0c0c0;
+    --win-white: #ffffff;
+    --win-grey: #808080;
+    --win-black: #000000;
+    --win-blue: #000080;
+}
+
+body {
+    background-color: var(--win-teal);
+    font-family: "MS Sans Serif", Arial, sans-serif;
+    color: var(--win-black);
+}
+
+/* Beveled Window Look (Outset) */
+.win-window {
+    background-color: var(--win-silver);
+    border: 2px solid;
+    border-color: var(--win-white) var(--win-grey) var(--win-grey) var(--win-white);
+    padding: 4px;
+    box-shadow: 1px 1px 0px var(--win-black);
+    margin-bottom: 20px;
+}
+
+/* Title Bar Style */
+.win-title-bar {
+    background: linear-gradient(90deg, var(--win-blue), #1084d0);
+    color: white;
+    padding: 3px 10px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+/* Beveled Input Look (Inset) */
+.form-control, .table {
+    background-color: var(--win-white) !important;
+    border: 2px solid !important;
+    border-color: var(--win-grey) var(--win-white) var(--win-white) var(--win-grey) !important;
+    border-radius: 0 !important;
+}
+
+/* Taskbar Style Navbar */
+.navbar {
+    background-color: var(--win-silver) !important;
+    border-top: 2px solid var(--win-white);
+    padding: 2px;
+}
+
+/* 3D Button Style */
+.btn {
+    border-radius: 0 !important;
+    border: 2px solid !important;
+    border-color: var(--win-white) var(--win-black) var(--win-black) var(--win-white) !important;
+    background-color: var(--win-silver) !important;
+    color: var(--win-black) !important;
+    font-weight: bold;
+    box-shadow: none !important;
+}
+
+.btn:active {
+    border-color: var(--win-black) var(--win-white) var(--win-white) var(--win-black) !important;
+    padding-top: 7px; /* Mimics the press effect */
+}
+
+/* Specific button colors */
+.btn-danger { color: #a00 !important; }
+.btn-primary { color: #00a !important; }
+
+/* Table styling */
+.table thead th {
+    background-color: var(--win-silver);
+    border: 1px solid var(--win-grey);
+}

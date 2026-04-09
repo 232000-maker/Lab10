@@ -1,0 +1,59 @@
+{% extends 'base.html' %} {% block title %}Home - Win95{% endblock %} {% block
+content %}
+<div class="win-window">
+  <div class="win-title-bar">
+    <span>Add a Record</span>
+    <span>[X]</span>
+  </div>
+  <form action="/" method="POST" class="p-2">
+    {{ form.hidden_tag() }}
+    <div class="mb-3">
+      {{ form.title.label(class="form-label") }} {{
+      form.title(class="form-control") }} {% for error in form.title.errors %}
+      <span class="text-danger small">{{ error }}</span> {% endfor %}
+    </div>
+    <div class="mb-3">
+      {{ form.desc.label(class="form-label") }} {{
+      form.desc(class="form-control") }} {% for error in form.desc.errors %}
+      <span class="text-danger small">{{ error }}</span> {% endfor %}
+    </div>
+    {{ form.submit(class="btn") }}
+  </form>
+</div>
+
+<div class="win-window">
+  <div class="win-title-bar">
+    <span>Database Records</span>
+    <span>[X]</span>
+  </div>
+  <div class="p-2">
+    <table class="table table-sm">
+      <thead>
+        <tr>
+          <th>SNo</th>
+          <th>Title</th>
+          <th>Description</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for todo in allTodo %}
+        <tr>
+          <td>{{loop.index}}</td>
+          <td>{{todo.title}}</td>
+          <td>{{todo.desc}}</td>
+          <td>
+            <a href="/update/{{todo.sno}}" class="btn btn-sm">Update</a>
+            <a href="/delete/{{todo.sno}}" class="btn btn-sm">Delete</a>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="4" class="text-center">No records found.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

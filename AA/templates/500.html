@@ -1,0 +1,20 @@
+{% extends 'base.html' %} {% block title %}500 - Server Error{% endblock %} {%
+block content %}
+<div class="win-window mx-auto text-center" style="max-width: 400px">
+  <div
+    class="win-title-bar"
+    style="background: linear-gradient(90deg, #800000, #ff0000)"
+  >
+    <span>Fatal Exception 500</span>
+    <span>[X]</span>
+  </div>
+  <div class="p-4">
+    <h4>Internal Server Error</h4>
+    <p>
+      An unexpected error occurred processing your request. The system
+      administrator has been notified.
+    </p>
+    <a href="/" class="btn">Return Home</a>
+  </div>
+</div>
+{% endblock %}

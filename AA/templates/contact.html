@@ -1,0 +1,30 @@
+{% extends 'base.html' %} {% block title %}Contact Details - Win95{% endblock %}
+{% block content %}
+<div class="win-window mx-auto" style="max-width: 500px">
+  <div class="win-title-bar">
+    <span>Update Contact Details</span>
+    <span>[X]</span>
+  </div>
+  <form method="POST" action="/contact" class="p-3">
+    {{ form.hidden_tag() }}
+
+    <div class="mb-2">
+      {{ form.phone.label(class="form-label") }} {{
+      form.phone(class="form-control", placeholder="+1234567890") }} {% for
+      error in form.phone.errors %}
+      <span class="text-danger small">{{ error }}</span> {% endfor %}
+    </div>
+    <div class="mb-2">
+      {{ form.address.label(class="form-label") }} {{
+      form.address(class="form-control") }} {% for error in form.address.errors
+      %} <span class="text-danger small">{{ error }}</span> {% endfor %}
+    </div>
+    <div class="mb-3">
+      {{ form.city.label(class="form-label") }} {{
+      form.city(class="form-control") }} {% for error in form.city.errors %}
+      <span class="text-danger small">{{ error }}</span> {% endfor %}
+    </div>
+    {{ form.submit(class="btn w-100") }}
+  </form>
+</div>
+{% endblock %}

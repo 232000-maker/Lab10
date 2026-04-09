@@ -1,0 +1,24 @@
+{% extends 'base.html' %} {% block title %}Update Todo - Win95{% endblock %} {%
+block content %}
+<div class="win-window mx-auto" style="max-width: 500px">
+  <div class="win-title-bar">
+    <span>Update Record #{{ todo.sno }}</span>
+    <span>[X]</span>
+  </div>
+  <form action="/update/{{todo.sno}}" method="POST" class="p-3">
+    {{ form.hidden_tag() }}
+    <div class="mb-3">
+      {{ form.title.label(class="form-label") }} {{
+      form.title(class="form-control") }} {% for error in form.title.errors %}
+      <span class="text-danger small">{{ error }}</span> {% endfor %}
+    </div>
+    <div class="mb-3">
+      {{ form.desc.label(class="form-label") }} {{
+      form.desc(class="form-control") }} {% for error in form.desc.errors %}
+      <span class="text-danger small">{{ error }}</span> {% endfor %}
+    </div>
+    {{ form.submit(class="btn btn-primary") }}
+    <a href="/" class="btn btn-secondary">Cancel</a>
+  </form>
+</div>
+{% endblock %}

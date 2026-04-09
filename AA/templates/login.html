@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Login - Win95{% endblock %}
+{% block content %}
+<div class="win-window mx-auto" style="max-width: 400px;">
+    <div class="win-title-bar">
+        <span>System Login</span>
+        <span>[X]</span>
+    </div>
+    <form method="POST" action="/login" class="p-3">
+        {{ form.hidden_tag() }}
+        
+        <div class="mb-2">
+            {{ form.email.label(class="form-label") }}
+            {{ form.email(class="form-control") }}
+            {% for error in form.email.errors %} <span class="text-danger small">{{ error }}</span> {% endfor %}
+        </div>
+        <div class="mb-3">
+            {{ form.password.label(class="form-label") }}
+            {{ form.password(class="form-control") }}
+            {% for error in form.password.errors %} <span class="text-danger small">{{ error }}</span> {% endfor %}
+        </div>
+        {{ form.submit(class="btn w-100 mb-2") }}
+        
+        <!-- New Link for better user flow -->
+        <div class="text-center">
+            <p class="small">New user? <a href="/register">Register here</a></p>
+        </div>
+    </form>
+</div>
+{% endblock %}
